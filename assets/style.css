@@ -1076,3 +1076,28 @@ h2{ font-size:clamp(2.1rem, 5.4vw, 4.4rem); line-height:1; }
   .artist.is-pop .artist__frame--png .artist__clip{ clip-path:inset(-22% 0 0 0); }
   .artist.is-pop .artist__frame--png .artist__clip img{ transform:translateX(-50%) scale(1.07); }
 }
+
+/* =====================================================================
+   Größen eine Stufe ruhiger (Dez 2026, Feedback Kai: "ein Ticken zu groß")
+   ===================================================================== */
+h1{ font-size:clamp(2.2rem, 5.4vw, 4.4rem); line-height:1; }
+h2{ font-size:clamp(1.8rem, 4vw, 3.2rem); }
+.page-head h1{ font-size:clamp(2.3rem, 5.8vw, 4.6rem); }
+.hero h1{ margin-bottom:22px; }
+.section{ padding-block:clamp(80px, 12vh, 150px); }
+.section__head{ margin-bottom:clamp(36px, 5.5vh, 64px); }
+.statement{ padding-block:clamp(80px,14vh,160px) clamp(32px,5vh,64px); }
+.statement__text{ font-size:clamp(1.9rem, 4.4vw, 3.7rem); }
+.statement__zahl b{ font-size:clamp(2.6rem, 5.2vw, 4.3rem); }
+.countdown__titel{ font-size:clamp(1.35rem, 2.5vw, 2rem); }
+.countdown__uhr b{ font-size:clamp(1.5rem, 2.5vw, 2rem); }
+.countdown__uhr > div{ min-width:74px; padding:12px 8px 10px; }
+.ticker__track{ font-size:clamp(1.1rem, 1.9vw, 1.5rem); }
+.ticker{ padding:16px 0; }
+.event__date{ font-size:clamp(1.3rem, 2vw, 1.7rem); }
+.event__headliner{ font-size:clamp(1.15rem, 1.7vw, 1.4rem); }
+.artist__name{ font-size:clamp(1.4rem, 2vw, 1.75rem); }
+.service h3{ font-size:clamp(1.2rem, 1.7vw, 1.45rem); }
+.galerie-logo img{ width:min(440px, 78vw); }
+.galerie-logo h2{ font-size:clamp(1.4rem,2.6vw,2.1rem); }
+.lead{ font-size:clamp(1.05rem, 1.6vw, 1.22rem); }
