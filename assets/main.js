@@ -492,7 +492,7 @@
           if (!t0) t0 = t;
           var q = Math.min((t - t0) / 1400, 1);
           var weich = 1 - Math.pow(1 - q, 4);
-          e.target.textContent = Math.round(ziel * weich) + nach;
+          e.target.textContent = Math.round(ziel * weich).toLocaleString("de-DE") + nach;
           if (q < 1) requestAnimationFrame(schritt);
         }
         requestAnimationFrame(schritt);

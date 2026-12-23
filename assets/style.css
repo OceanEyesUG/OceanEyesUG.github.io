@@ -11,6 +11,11 @@
    IP-Adresse an Google übertragen (LG München I, 3 O 17493/20). */
 
 @font-face{
+  font-family:"BnB Display";
+  src:url("fonts/bnb-display.woff") format("woff");
+  font-weight:400 900; font-style:normal; font-display:swap;
+}
+@font-face{
   font-family:"Oswald";
   src:url("fonts/oswald-latin.woff2") format("woff2-variations"),
       url("fonts/oswald-latin.woff2") format("woff2");
@@ -967,3 +972,67 @@ dialog.lightbox img{
   .statement__text .w{ color:var(--fg); }
   .event, .event:hover{ transform:none; }
 }
+
+
+/* =====================================================================
+   Hausschrift BnB Display (Dez 2026)
+   Alle großen Überschriften, Zahlen und Namen in der eigenen Schrift.
+   Groß gesetzt, viel Luft, ruhige Laufschrift in Lato.
+   ===================================================================== */
+
+:root{ --display:"BnB Display", "Oswald", sans-serif; }
+
+h1, h2, .statement__text, .countdown__titel, .countdown__uhr b,
+.statement__zahl b, .event__date, .event__headliner, .artist__name,
+.ticker__track, .page-head h1{
+  font-family:var(--display);
+  font-weight:400;
+  -webkit-text-stroke:0;
+  letter-spacing:0;
+}
+h1{ font-size:clamp(2.5rem, 7.4vw, 6rem); line-height:.98; }
+h2{ font-size:clamp(2.1rem, 5.4vw, 4.4rem); line-height:1; }
+.page-head h1{ font-size:clamp(2.6rem, 8vw, 6.4rem); }
+.hero h1{ max-width:none; margin-bottom:26px; }
+
+.section{ padding-block:clamp(96px, 15vh, 180px); }
+.section__head{ margin-bottom:clamp(44px, 7vh, 84px); }
+.section__head--row{ gap:clamp(24px,4vw,56px); }
+.lead{ font-size:clamp(1.1rem, 1.9vw, 1.35rem); line-height:1.6; }
+.eyebrow{ font-size:.78rem; letter-spacing:.28em; margin-bottom:20px; }
+
+.ticker__track{ font-size:clamp(1.3rem, 2.4vw, 1.9rem); color:rgba(255,255,255,.55); }
+.ticker{ padding:22px 0; }
+
+/* Countdown direkt unter dem Hero, groß */
+.countdown__inner{ padding-block:clamp(30px,5vh,48px); }
+.countdown__titel{ font-size:clamp(1.6rem, 3.4vw, 2.6rem); line-height:1.05; }
+.countdown__uhr > div{ min-width:84px; padding:14px 10px 12px; }
+.countdown__uhr b{ font-size:clamp(1.8rem, 3.2vw, 2.6rem); }
+
+.events{ gap:clamp(22px,3vw,36px); }
+.event__body{ padding:clamp(26px,3vw,38px); gap:14px; }
+.event__date{ font-size:clamp(1.5rem, 2.6vw, 2.1rem); line-height:1.05; }
+.event__headliner{ font-size:clamp(1.3rem, 2.2vw, 1.75rem); color:var(--turquoise); }
+.event__edition{ margin-top:10px; }
+.artist__name{ font-size:clamp(1.6rem, 2.6vw, 2.1rem); }
+
+.statement__text{ font-size:clamp(2.2rem, 6vw, 5.2rem); line-height:1.04; max-width:16ch; }
+.statement__zahl b{ font-size:clamp(3.2rem, 7vw, 6rem); }
+
+/* Farbe über den Bildern: dezentes Pink-Violett, das die Fotos
+   zusammenbindet. Vergangene Termine bleiben grau. */
+.event__media::after, .artist__clip::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(160deg, rgba(122,31,176,.28), rgba(232,51,143,.18) 55%, rgba(9,9,13,.35));
+  mix-blend-mode:multiply; transition:opacity .6s var(--ease-apple);
+}
+.event:hover .event__media::after{ opacity:.55; }
+.event--past .event__media::after{ background:rgba(9,9,13,.25); }
+.artist__clip{ position:relative; }
+
+/* Flyer bleiben unverändert, Farbe nur auf Fotos */
+.event__media::after{ opacity:0; }
+.event__media:has(img[src*="februar"], img[src*="juli"], img[src*="/g-"])::after{ opacity:1; }
+.statement{ padding-bottom:clamp(40px,6vh,80px); }
+.statement + .section{ padding-top:clamp(60px,9vh,110px); }
