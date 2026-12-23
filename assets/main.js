@@ -418,9 +418,87 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
 
-    reveals.forEach(function (el) { io.observe(el); });
+    reveals.forEach(function (el) {
+      // Geschwister im selben Raster kommen nacheinander (Apple-Staffel)
+      var geschw = Array.prototype.filter.call(el.parentElement ? el.parentElement.children : [], function (k) {
+        return k.classList.contains("reveal");
+      });
+      var i = geschw.indexOf(el);
+      if (i > 0) el.style.setProperty("--d", Math.min(i, 5) * 90 + "ms");
+      io.observe(el);
+    });
   } else {
     reveals.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+
+  /* ---------- 7. Bewegung im Apple-Stil ----------
+     Hero reagiert aufs Scrollen, Statement-Wörter leuchten auf,
+     Zahlen zählen hoch. Bei "Bewegung reduzieren" passiert nichts. */
+  var ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hero = document.querySelector(".hero");
+  var satz = document.querySelector("[data-statement]");
+
+  if (satz) {
+    var markiert = (satz.getAttribute("data-farbe") || "").split("|");
+    var woerter = satz.textContent.trim().split(/\s+/);
+    satz.innerHTML = woerter.map(function (w) {
+      var rein = w.replace(/[.,!]/g, "");
+      var k = markiert.indexOf(rein) >= 0 ? (markiert.indexOf(rein) % 2 ? " tuerkis" : " pink") : "";
+      return '<span class="w' + k + '">' + w + "</span>";
+    }).join(" ");
+  }
+  var spans = satz ? satz.querySelectorAll(".w") : [];
+
+  function rahmen() {
+    var vh = window.innerHeight;
+    if (hero) {
+      var p = Math.min(Math.max(window.scrollY / (hero.offsetHeight || 1), 0), 1);
+      hero.style.setProperty("--hero-p", p.toFixed(3));
+    }
+    if (spans.length) {
+      var r = satz.getBoundingClientRect();
+      // Start, wenn der Satz unten reinkommt; fertig, wenn er in der Mitte steht
+      var f = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
+      var n = Math.round(Math.min(Math.max(f, 0), 1) * spans.length);
+      for (var i = 0; i < spans.length; i++) spans[i].classList.toggle("an", i < n);
+    }
+  }
+
+  if (!ruhig && (hero || spans.length)) {
+    var wartet = false;
+    window.addEventListener("scroll", function () {
+      if (wartet) return;
+      wartet = true;
+      requestAnimationFrame(function () { rahmen(); wartet = false; });
+    }, { passive: true });
+    window.addEventListener("resize", rahmen);
+    rahmen();
+  } else {
+    for (var j = 0; j < spans.length; j++) spans[j].classList.add("an");
+  }
+
+  // Zahlen zählen hoch, sobald sie sichtbar werden
+  var zahlen = document.querySelectorAll("[data-zahl]");
+  if (zahlen.length && "IntersectionObserver" in window && !ruhig) {
+    var zio = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        zio.unobserve(e.target);
+        var ziel = parseInt(e.target.getAttribute("data-zahl"), 10);
+        var nach = e.target.getAttribute("data-nach") || "";
+        var t0 = null;
+        function schritt(t) {
+          if (!t0) t0 = t;
+          var q = Math.min((t - t0) / 1400, 1);
+          var weich = 1 - Math.pow(1 - q, 4);
+          e.target.textContent = Math.round(ziel * weich) + nach;
+          if (q < 1) requestAnimationFrame(schritt);
+        }
+        requestAnimationFrame(schritt);
+      });
+    }, { threshold: 0.6 });
+    zahlen.forEach(function (z) { zio.observe(z); });
   }
 
   var jahr = document.getElementById("jahr");
