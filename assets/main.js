@@ -55,7 +55,10 @@
     var preis = karte.querySelector(".event__price");
     if (preis) preis.remove();
 
-    if (karte.parentElement) karte.parentElement.appendChild(karte);
+    // Abgelaufene Termine wandern in den Bereich "Vergangene Events"
+    var archiv = document.querySelector("[data-vergangen]");
+    if (archiv && karte.parentElement !== archiv) archiv.insertBefore(karte, archiv.firstChild);
+    else if (karte.parentElement) karte.parentElement.appendChild(karte);
   });
 
   /* ---------- 3. Ticketfenster ----------
