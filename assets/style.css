@@ -12,7 +12,7 @@
 
 @font-face{
   font-family:"BnB Display";
-  src:url("fonts/bnb-display.woff") format("woff");
+  src:url("fonts/bnb-display.woff?v=8") format("woff");
   font-weight:400 900; font-style:normal; font-display:swap;
 }
 @font-face{
@@ -1029,7 +1029,6 @@ h2{ font-size:clamp(2.1rem, 5.4vw, 4.4rem); line-height:1; }
 }
 .event:hover .event__media::after{ opacity:.55; }
 .event--past .event__media::after{ background:rgba(9,9,13,.25); }
-.artist__clip{ position:relative; }
 
 /* Flyer bleiben unverändert, Farbe nur auf Fotos */
 .event__media::after{ opacity:0; }
@@ -1043,3 +1042,6 @@ h2{ font-size:clamp(2.1rem, 5.4vw, 4.4rem); line-height:1; }
   display:flex; align-items:center; gap:18px;
 }
 .events__vergangen::after{ content:""; flex:1; height:1px; background:var(--line); }
+
+/* Hausschrift auch in den Leistungs-Kacheln */
+.service h3{ font-family:var(--display); font-weight:400; letter-spacing:0; font-size:clamp(1.4rem,2.2vw,1.8rem); line-height:1.05; }
