@@ -12,7 +12,7 @@
 
 @font-face{
   font-family:"BnB Display";
-  src:url("fonts/bnb-display.woff?v=8") format("woff");
+  src:url("fonts/bnb-display.woff?v=9") format("woff");
   font-weight:400 900; font-style:normal; font-display:swap;
 }
 @font-face{
@@ -1050,3 +1050,29 @@ h2{ font-size:clamp(2.1rem, 5.4vw, 4.4rem); line-height:1; }
 .galerie-logo{ display:flex; flex-direction:column; gap:clamp(10px,2vh,18px); }
 .galerie-logo img{ width:min(560px, 82vw); height:auto; display:block; }
 .galerie-logo h2{ font-size:clamp(1.6rem,3.4vw,2.6rem); color:var(--fg-mute); }
+
+/* Artists wie bei Duct Tape: freigestellte Figur steht im Farbrahmen und
+   kommt beim Drüberfahren (am Handy beim Reinscrollen) oben aus dem Rahmen. */
+.artist__frame--png{ overflow:visible; }
+.artist__frame--png .artist__clip{ clip-path:inset(0 0 0 0 round var(--radius)); overflow:visible; }
+.artist__frame--png .artist__clip::after{ display:none; }
+.artist__frame--png .artist__clip img{
+  top:auto; bottom:0; height:var(--h,108%);
+  transform:translateX(-50%); transform-origin:50% 100%;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));
+  transition:transform .8s var(--ease-apple);
+}
+.artist:hover .artist__frame--png .artist__clip,
+.artist.is-pop .artist__frame--png .artist__clip{ clip-path:inset(-45% -30% 0 -30%); }
+.artist:hover .artist__frame--png .artist__clip img,
+.artist.is-pop .artist__frame--png .artist__clip img{
+  transform:translateX(-50%) scale(1.14);
+}
+@media (max-width:719px){
+  .artist:hover .artist__frame--png .artist__clip,
+  .artist.is-pop .artist__frame--png .artist__clip{ clip-path:inset(-45% 0 0 0); }
+}
+@media (max-width:719px){
+  .artist.is-pop .artist__frame--png .artist__clip{ clip-path:inset(-22% 0 0 0); }
+  .artist.is-pop .artist__frame--png .artist__clip img{ transform:translateX(-50%) scale(1.07); }
+}
