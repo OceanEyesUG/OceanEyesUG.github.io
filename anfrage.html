@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist anfragen | Ocean Eyes UG Berlin</title>
+<meta name="description" content="Drag Artists, DJs, Hosts und Trauredner*innen für Hochzeit, Firmenfeier, Festival oder Club anfragen. Antwort innerhalb von zwei Werktagen.">
+<link rel="canonical" href="https://www.ocean-eyes.com/anfrage.html">
+<meta name="theme-color" content="#09090D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ocean Eyes UG">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Artist anfragen | Ocean Eyes UG Berlin">
+<meta property="og:description" content="Drag Artists, DJs, Hosts und Trauredner*innen für Hochzeit, Firmenfeier, Festival oder Club anfragen. Antwort innerhalb von zwei Werktagen.">
+<meta property="og:url" content="https://www.ocean-eyes.com/anfrage.html">
+<meta property="og:image" content="https://www.ocean-eyes.com/assets/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/img/logo-ocean-eyes.png">
+</head>
+
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__logo" href="index.html" aria-label="Ocean Eyes — Startseite">
+      <img src="assets/img/logo-ocean-eyes.png" alt="Ocean Eyes">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menü</button>
+    <nav class="site-nav" id="nav" data-open="false" aria-label="Hauptnavigation">
+      <a href="termine.html">Termine</a>
+      <div class="nav-group">
+        <a href="artists.html">Artists</a>
+        <div class="nav-sub">
+          <a href="artists.html">Alle Artists</a>
+          <a href="artist-ocean.html">Ocean</a>
+          <a href="artist-christopher-king.html">Christopher King</a>
+          <a href="artist-bella.html">Bella</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="leistungen.html">Buchen</a>
+        <div class="nav-sub">
+          <a href="leistungen.html">Alle Leistungen</a>
+          <a href="drag-queen-buchen.html">Drag Queen buchen</a>
+          <a href="dj-buchen.html">DJ buchen</a>
+          <a href="hochzeit.html">Hochzeit</a>
+          <a href="firmenfeier.html">Firmenfeier</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="ueber-uns.html">Über uns</a>
+        <div class="nav-sub">
+          <a href="ueber-uns.html">Die Agentur</a>
+          <a href="galerie.html">Galerie</a>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm" href="anfrage.html">Artist anfragen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Booking</p>
+      <h1>Artist anfragen</h1>
+      <p class="lead" style="margin-top:18px">Je mehr wir über den Abend wissen, desto besser der Vorschlag.
+      Wir antworten in der Regel innerhalb von zwei Werktagen.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="form__fehler" id="form-fehler" role="alert" hidden>
+        Das hat leider nicht geklappt. Bitte prüf die Pflichtfelder — oder schreib uns
+        direkt an <a href="mailto:hello@ocean-eyes.com">hello@ocean-eyes.com</a>.
+      </p>
+
+      <!-- GitHub Pages kann kein PHP, deshalb läuft der Mailversand über
+           Formspree: die Anfrage kommt als fertige Mail an
+           hello@ocean-eyes.com. Das Feld "email" erkennt Formspree
+           automatisch als Antwortadresse, man kann also direkt auf die
+           Mail antworten. _gotcha ist die Spamfalle, _next die
+           Weiterleitung nach dem Absenden.
+
+           TODO Kai: auf formspree.io anmelden, ein Formular für
+           hello@ocean-eyes.com anlegen und die Endpunkt-URL
+           (https://formspree.io/f/xxxxxxx) unten bei action einsetzen. -->
+      <form class="form" id="anfrage-form" method="POST" action="https://formspree.io/f/xeakpvkb">
+        <input type="hidden" name="_subject" value="Booking-Anfrage über ocean-eyes.com">
+        <input type="hidden" name="_next" value="https://www.ocean-eyes.com/danke.html">
+        <input type="hidden" name="_t" id="form-zeit" value="">
+        <input type="hidden" name="quelle" id="form-quelle" value="">
+        <div class="form__hp" aria-hidden="true">
+          <label for="firma">Firma</label>
+          <input id="firma" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form__row">
+          <div>
+            <label for="name">Name *</label>
+            <input id="name" type="text" name="name" required autocomplete="name">
+          </div>
+          <div>
+            <label for="mail">E-Mail *</label>
+            <input id="mail" type="email" name="email" required autocomplete="email">
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div>
+            <label for="anlass">Anlass</label>
+            <select id="anlass" name="anlass">
+              <option value="">Bitte wählen</option>
+              <option>Hochzeit</option>
+              <option>Firmenfeier</option>
+              <option>Festival oder Pride</option>
+              <option>Club oder Party</option>
+              <option>Messe, TV oder Content</option>
+              <option>Etwas anderes</option>
+            </select>
+          </div>
+          <div>
+            <label for="datum">Datum</label>
+            <input id="datum" type="date" name="datum">
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div>
+            <label for="ort">Ort</label>
+            <input id="ort" type="text" name="ort" placeholder="Stadt, Location">
+          </div>
+          <div>
+            <label for="budget">Budgetrahmen</label>
+            <select id="budget" name="budget">
+              <option value="">Bitte wählen</option>
+              <option>bis 500 €</option>
+              <option>500 – 1.500 €</option>
+              <option>1.500 – 3.000 €</option>
+              <option>über 3.000 €</option>
+              <option>Weiß ich noch nicht</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="artist">Wen hast du im Blick?</label>
+          <select id="artist" name="artist">
+            <option value="">Noch offen — schlagt uns was vor</option>
+            <option>Ocean</option>
+            <option>Christopher King</option>
+            <option>Bella</option>
+            <option>Mehrere Artists</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="text">Worum geht es? *</label>
+          <textarea id="text" name="nachricht" required
+            placeholder="Was ist das für ein Abend, wie viele Gäste, wie lange soll der Act dauern?"></textarea>
+        </div>
+
+        <div class="form__check">
+          <input id="ok" type="checkbox" name="einwilligung" value="ja" required>
+          <label for="ok">Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung
+          dieser Anfrage gespeichert werden. Mehr dazu in der
+          <a href="datenschutz.html">Datenschutzerklärung</a>. *</label>
+        </div>
+
+        <div>
+          <button class="btn btn--primary" type="submit">Anfrage schicken</button>
+          <p class="form__note" style="margin-top:14px">* Pflichtfeld. Lieber sprechen?
+          Schreib uns einfach an <a class="link-arrow" href="mailto:hello@ocean-eyes.com">hello@ocean-eyes.com</a></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <img src="assets/img/logo-ocean-eyes.png" alt="Ocean Eyes">
+        <p class="dim">
+          Ocean Eyes UG (haftungsbeschränkt)<br>
+          Schulze-Boysen-Straße 57<br>
+          10365 Berlin
+        </p>
+      </div>
+      <div>
+        <h4>Seiten</h4>
+        <ul>
+          <li><a href="termine.html">Termine</a></li>
+          <li><a href="artists.html">Artists</a></li>
+          <li><a href="leistungen.html">Leistungen</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="ueber-uns.html">Über uns</a></li>
+          <li><a href="anfrage.html">Anfrage</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt &amp; Rechtliches</h4>
+        <ul>
+          <li><a href="mailto:hello@ocean-eyes.com">hello@ocean-eyes.com</a></li>
+          <li><a href="https://www.instagram.com/oceaneyesevents" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© <span id="jahr">2026</span> Ocean Eyes UG (haftungsbeschränkt)</span>
+      <span>Berlin</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="tickets" id="tickets" aria-labelledby="tickets-title">
+  <div class="tickets__head">
+    <div>
+      <h3 id="tickets-title">Tickets</h3>
+      <p data-tickets-meta></p>
+    </div>
+    <button class="tickets__close" type="button" aria-label="Schließen">✕</button>
+  </div>
+  <div class="tickets__body" id="tickets-body"></div>
+  <p class="tickets__foot">
+    Ticketverkauf über rausgegangen ·
+    <a id="tickets-fallback" href="#" target="_blank" rel="noopener">Shop in neuem Tab öffnen</a>
+  </p>
+</dialog>
+
+<dialog class="lightbox" id="lightbox">
+  <button class="lightbox__close" data-close type="button" aria-label="Schließen">✕</button>
+  <button class="lightbox__nav lightbox__nav--prev" data-prev type="button" aria-label="Vorheriges Bild">‹</button>
+  <img src="" alt="">
+  <button class="lightbox__nav lightbox__nav--next" data-next type="button" aria-label="Nächstes Bild">›</button>
+</dialog>
+
+<script src="assets/main.js" defer></script>
+</body>
+</html>

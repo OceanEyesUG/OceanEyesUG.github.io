@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /danke.html
+Disallow: /_VORSCHAU.html
+
+Sitemap: https://www.ocean-eyes.com/sitemap.xml
