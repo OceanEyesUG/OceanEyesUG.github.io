@@ -1119,3 +1119,12 @@ h2{ font-size:clamp(1.6rem, 3.1vw, 2.5rem); }
 .galerie-logo img{ width:min(380px, 74vw); }
 .galerie-logo h2{ font-size:clamp(1.2rem,2vw,1.6rem); }
 .section{ padding-block:clamp(72px, 11vh, 130px); }
+
+/* Safari schneidet Verlaufs-Text am Rand der Box ab. Die Hausschrift ist
+   kursiv und ragt rechts über, deshalb bekommt jeder Verlaufs-Text etwas
+   Luft nach rechts und links. */
+.statement__zahl b, .countdown__uhr b{
+  display:inline-block; padding:0 .22em 0 .12em; margin:0 -.22em 0 -.12em;
+  -webkit-box-decoration-break:clone; box-decoration-break:clone;
+}
+h1, h2, .statement__text, .event__date, .artist__name, .countdown__titel{ padding-right:.12em; }
